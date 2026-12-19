@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropCare AI | Smart Farming Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- LANGUAGE WELCOME SCREEN -->
+<section id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-card">
+        <h1>🌱 CropCare AI</h1>
+        <h2 id="welcomeTitle">Welcome to Smart Farming</h2>
+        <p id="welcomeSubtitle">Please select your preferred language</p>
+
+        <button type="button" class="language-btn" data-language="English">
+            English
+        </button>
+
+        <button type="button" class="language-btn" data-language="Telugu">
+            తెలుగు
+        </button>
+
+        <button type="button" class="language-btn" data-language="Hindi">
+            हिन्दी
+        </button>
+    </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="mainApp" style="display: none;">
+
+    <header class="navbar">
+        <div class="logo">🌱 CropCare AI</div>
+
+        <nav>
+            <a href="#home" data-i18n="home">Home</a>
+            <a href="#diagnosis" data-i18n="diagnosis">Crop Diagnosis</a>
+            <a href="#about" data-i18n="about">About Us</a>
+        </nav>
+
+        <button type="button" id="changeLanguageBtn">
+            🌐 Change Language
+        </button>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="tagline" data-i18n="tagline">
+                    🌿 SMART FARMING, HEALTHIER CROPS
+                </p>
+
+                <h1 data-i18n="heroTitle">
+                    Your Crops Deserve<br>
+                    <span>Better Care.</span>
+                </h1>
+
+                <p data-i18n="heroDescription">
+                    Identify crop problems early with AI.
+                    Upload a plant image or describe your symptoms
+                    and get helpful farming guidance.
+                </p>
+
+                <a href="#diagnosis" class="hero-btn" data-i18n="heroButton">
+                    Analyse My Crop →
+                </a>
+            </div>
+        </section>
+
+        <section class="diagnosis" id="diagnosis">
+
+            <h2 data-i18n="diagnosisTitle">
+                Let's Check Your Crop Health 🌾
+            </h2>
+
+            <p class="subtitle" data-i18n="diagnosisSubtitle">
+                Tell us what's happening with your crop.
+            </p>
+
+            <div class="form-card">
+
+                <label for="cropName" data-i18n="cropLabel">
+                    1. Enter your crop name
+                </label>
+
+                <input type="text" id="cropName"
+                    data-i18n-placeholder="cropPlaceholder"
+                    placeholder="Example: Rice, Tomato, Cotton">
+
+                <label for="cropImage" data-i18n="imageLabel">
+                    2. Upload a crop image
+                </label>
+
+                <input type="file" id="cropImage" accept="image/*">
+
+                <div id="imagePreview"></div>
+
+                <label for="symptoms" data-i18n="symptomsLabel">
+                    3. Describe the problem
+                </label>
+
+                <textarea id="symptoms"
+                    data-i18n-placeholder="symptomsPlaceholder"
+                    placeholder="Describe your crop problem..."></textarea>
+
+                <!-- Selected language is used by the backend -->
+                <input type="hidden" id="language" value="English">
+
+                <button id="analyseBtn" type="button" data-i18n="analyseButton">
+                    🌱 Analyse My Crop
+                </button>
+
+                <div id="result"></div>
+
+                <!-- FOLLOW-UP CHAT -->
+                <div id="chatSection" class="chat-section" style="display: none;">
+                    <h3 data-i18n="chatTitle">💬 Ask CropCare AI</h3>
+
+                    <p data-i18n="chatDescription">
+                        Ask more questions about your crop.
+                    </p>
+
+                    <div id="chatMessages" class="chat-messages"></div>
+
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput"
+                            data-i18n-placeholder="chatPlaceholder"
+                            placeholder="Type your question...">
+
+                        <button type="button" id="sendChatBtn" data-i18n="sendButton">
+                            Send
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2 data-i18n="aboutTitle">Why CropCare AI?</h2>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3 data-i18n="feature1Title">📷 Image Analysis</h3>
+                    <p data-i18n="feature1Description">
+                        Upload crop images to help identify possible problems.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3 data-i18n="feature2Title">🤖 AI Assistance</h3>
+                    <p data-i18n="feature2Description">
+                        Get AI-powered explanations of possible crop issues.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3 data-i18n="feature3Title">🌍 Farmer Friendly</h3>
+                    <p data-i18n="feature3Description">
+                        Access guidance in English, Telugu and Hindi.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 GEOBUILDERS | CropCare AI 🌱</p>
+        <p data-i18n="footerText">
+            Growing a healthier agricultural future.
+        </p>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
